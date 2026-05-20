@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Burger House Tandil — The Real Smash Burger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --dark: #111111;
+      --card: #1a1a1a;
+      --gold: #f0c040;
+      --gold-dim: #c9a030;
+      --red: #d63031;
+      --white: #ffffff;
+      --gray: #888888;
+      --light-gray: #cccccc;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      height: 70px;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--white); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--light-gray);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-actions { display: flex; gap: 0.8rem; align-items: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-gold { background: var(--gold); color: var(--black); }
+    .btn-gold:hover { background: var(--gold-dim); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-red { background: var(--red); color: var(--white); }
+    .btn-red:hover { background: #c0392b; transform: translateY(-1px); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      filter: brightness(0.38) saturate(1.2);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(8,8,8,0.75) 40%, rgba(8,8,8,0.1) 100%),
+        linear-gradient(to top, rgba(8,8,8,1) 0%, rgba(8,8,8,0) 40%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 5vw 8vh;
+      max-width: 650px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 9vw, 8rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .accent { color: var(--gold); }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      color: var(--light-gray);
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-actions .btn { padding: 0.85rem 2rem; font-size: 0.8rem; }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gray);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{opacity:1}50%{opacity:.3} }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--gold);
+      padding: 1.2rem 5vw;
+      display: flex;
+      justify-content: center;
+      gap: clamp(2rem, 6vw, 6rem);
+      flex-wrap: wrap;
+    }
+    .stat-item { display: flex; align-items: center; gap: 0.6rem; color: var(--black); }
+    .stat-number { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; line-height: 1; }
+    .stat-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.2; max-width: 80px; }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      overflow: hidden;
+      background: var(--dark);
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .marquee-track {
+      display: flex; gap: 3rem;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .marquee-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); opacity: 0.6; }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 5vw; }
+
+    .section-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-tag::before { content:''; display:block; width:28px; height:2px; background:var(--gold); }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle { color: var(--gray); font-size: 0.95rem; line-height: 1.7; max-width: 480px; }
+
+    /* ── ABOUT ── */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; }
+
+    .about-photo-wrap {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+    .about-photo {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: brightness(0.9) saturate(1.15);
+    }
+    .about-photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.5) 0%, transparent 50%);
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      width: 120px; height: 120px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; color: var(--black);
+      font-family: 'Bebas Neue', sans-serif;
+    }
+    .about-badge .big { font-size: 2.4rem; line-height: 1; }
+    .about-badge .small { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Inter', sans-serif; }
+
+    .about-text .section-subtitle { max-width: 100%; margin-bottom: 2rem; }
+    .about-features { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .feature-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem;
+      background: var(--card);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .feature-item:hover { border-color: rgba(240,192,64,0.3); }
+    .feature-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 1px; }
+    .feature-text h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .feature-text p { font-size: 0.78rem; color: var(--gray); line-height: 1.5; }
+
+    /* ── MENU ── */
+    #menu { background: var(--dark); }
+
+    .menu-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .menu-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .tab {
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: transparent; color: var(--gray);
+      transition: all 0.2s;
+    }
+    .tab.active, .tab:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1px;
+    }
+
+    .menu-card {
+      background: var(--card);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+    }
+    .menu-card:hover { transform: translateY(-4px); border-color: rgba(240,192,64,0.35); z-index: 1; }
+
+    .menu-card-img {
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      position: relative;
+    }
+    .menu-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+    .menu-card:hover .menu-card-img img { transform: scale(1.06); }
+
+    .menu-card-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,26,26,0.7) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .card-badge {
+      position: absolute; top: 0.8rem; left: 0.8rem; z-index: 1;
+      padding: 0.2rem 0.6rem; border-radius: 3px;
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .badge-best { background: var(--gold); color: var(--black); }
+
+    .menu-card-body {
+      padding: 1.2rem 1.4rem 1.4rem;
+      display: flex; flex-direction: column; gap: 0.6rem; flex: 1;
+    }
+    .card-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem; letter-spacing: 0.04em; line-height: 1;
+    }
+    .card-desc { font-size: 0.78rem; color: var(--gray); line-height: 1.5; flex: 1; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 0.8rem; padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+    .card-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--gold); letter-spacing: 0.04em; }
+    .card-price span { font-family: 'Inter', sans-serif; font-size: 0.65rem; font-weight: 600; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; margin-right: 0.3rem; }
+    .card-add {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--gold); color: var(--black);
+      border: none; font-size: 1.2rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; transition: all 0.2s;
+    }
+    .card-add:hover { background: var(--white); transform: scale(1.1); }
+
+    /* ── PROMO BANNER ── */
+    .promo-banner {
+      position: relative; overflow: hidden;
+      background: var(--red); padding: 0;
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 420px;
+    }
+    .promo-photo {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.5) saturate(1.2);
+    }
+    .promo-content {
+      padding: 5rem 4rem;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      background: var(--red);
+    }
+    .promo-tag {
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6); margin-bottom: 1rem;
+    }
+    .promo-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      line-height: 0.9; letter-spacing: 0.02em;
+      margin-bottom: 1.2rem;
+    }
+    .promo-subtitle {
+      font-size: 0.95rem; color: rgba(255,255,255,0.75);
+      margin-bottom: 2.5rem; max-width: 380px; line-height: 1.6;
+    }
+    .promo-content .btn-gold { width: fit-content; padding: 0.9rem 2rem; }
+
+    /* ── DELIVERY ── */
+    .delivery-section { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .delivery-content { padding: 7rem 5vw; display: flex; flex-direction: column; justify-content: center; }
+    .delivery-features { display: flex; flex-direction: column; gap: 1.5rem; margin: 2.5rem 0; }
+    .delivery-feat { display: flex; align-items: center; gap: 1.2rem; }
+    .delivery-feat-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(240,192,64,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+      border: 1px solid rgba(240,192,64,0.2);
+    }
+    .delivery-feat-text h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .delivery-feat-text p { font-size: 0.78rem; color: var(--gray); }
+
+    .delivery-map {
+      background: var(--card);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 4rem 3rem; text-align: center;
+      border-left: 1px solid var(--border);
+      min-height: 500px;
+      position: relative; overflow: hidden;
+    }
+    .delivery-map-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.15) saturate(0.5);
+    }
+    .delivery-map-inner { position: relative; z-index: 1; }
+    .map-pin { font-size: 3.5rem; margin-bottom: 1.2rem; }
+    .map-address {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem; letter-spacing: 0.04em; line-height: 1.1; margin-bottom: 0.5rem;
+    }
+    .map-city { color: var(--gold); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 2rem; }
+    .map-hours { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 240px; margin: 0 auto 2rem; }
+    .hour-row { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.8rem; }
+    .hour-row .day { color: var(--gray); font-weight: 500; }
+    .hour-row .time { color: var(--white); font-weight: 600; }
+    .hour-row .closed { color: var(--red); font-weight: 600; }
+
+    /* ── TESTIMONIALS ── */
+    .buzz-section { background: var(--dark); text-align: center; }
+    .buzz-header { margin-bottom: 3.5rem; }
+    .buzz-header .section-tag { justify-content: center; }
+    .buzz-header .section-tag::before { display: none; }
+    .buzz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; text-align: left; }
+    .buzz-card {
+      background: var(--black); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.5rem; transition: border-color 0.2s;
+    }
+    .buzz-card:hover { border-color: rgba(240,192,64,0.3); }
+    .buzz-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.8rem; letter-spacing: 0.1em; }
+    .buzz-quote { font-size: 0.88rem; line-height: 1.6; color: var(--light-gray); margin-bottom: 1.2rem; font-style: italic; }
+    .buzz-author { display: flex; align-items: center; gap: 0.8rem; }
+    .buzz-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 1rem; overflow: hidden; }
+    .buzz-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .buzz-name { font-size: 0.8rem; font-weight: 600; }
+    .buzz-platform { font-size: 0.68rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── INSTAGRAM GRID ── */
+    .insta-section { text-align: center; }
+    .insta-header { margin-bottom: 2.5rem; }
+    .insta-header .section-tag { justify-content: center; }
+    .insta-header .section-tag::before { display: none; }
+    .insta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 2.5rem; }
+    .insta-item {
+      aspect-ratio: 1; overflow: hidden; cursor: pointer;
+      position: relative; display: block;
+    }
+    .insta-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease; display: block;
+      filter: brightness(0.85) saturate(1.1);
+    }
+    .insta-item:hover img { transform: scale(1.08); filter: brightness(1) saturate(1.2); }
+    .insta-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: 1.5rem;
+      opacity: 0; transition: opacity 0.3s;
+      background: rgba(0,0,0,0.3);
+    }
+    .insta-item:hover .insta-overlay { opacity: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505; padding: 5rem 5vw 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+    .footer-brand .nav-logo { display: block; margin-bottom: 1rem; font-size: 1.8rem; }
+    .footer-tagline { font-size: 0.8rem; color: var(--gray); line-height: 1.6; margin-bottom: 1.5rem; max-width: 280px; }
+    .social-links { display: flex; gap: 0.8rem; }
+    .social-link {
+      width: 38px; height: 38px; border-radius: 6px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; text-decoration: none; color: var(--gray);
+      transition: all 0.2s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-col h5 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col ul a { font-size: 0.82rem; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom {
+      padding-top: 2.5rem; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.72rem; color: var(--gray); }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { font-size: 0.72rem; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--white); }
+
+    /* ── WHATSAPP FAB ── */
+    .whatsapp-fab {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+      width: 56px; height: 56px; background: #25d366;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: all 0.2s;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    .whatsapp-fab:hover { transform: scale(1.1); }
+    @keyframes pulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4)} 50%{box-shadow:0 4px 35px rgba(37,211,102,0.7)} }
+
+    /* ── MOBILE ── */
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 70px; left: 0; right: 0;
+      background: rgba(8,8,8,0.98);
+      padding: 2rem 5vw; z-index: 99;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 1.5rem; }
+    .mobile-menu a {
+      font-size: 1.1rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--light-gray);
+      text-decoration: none; padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .stagger-1{transition-delay:.1s} .stagger-2{transition-delay:.2s} .stagger-3{transition-delay:.3s} .stagger-4{transition-delay:.4s}
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-actions .btn-outline { display: none; }
+      .about { grid-template-columns: 1fr; }
+      .about-badge { right: 0; bottom: -1rem; }
+      .delivery-section { grid-template-columns: 1fr; }
+      .delivery-map { border-left: none; border-top: 1px solid var(--border); min-height: 400px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .footer-brand { grid-column: 1/-1; }
+      .insta-grid { grid-template-columns: repeat(2, 1fr); }
+      .promo-banner { grid-template-columns: 1fr; }
+      .promo-banner .promo-photo { display: none; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 5rem 5vw; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .insta-grid { grid-template-columns: repeat(3, 1fr); }
+      .promo-content { padding: 4rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- WHATSAPP FAB -->
+<a class="whatsapp-fab" href="https://wa.me/5492494606000" target="_blank" title="Pedir por WhatsApp">💬</a>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>THE </span>BURGER<span> HOUSE</span></a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="btn btn-outline" href="#menu">Ver menú</a>
+    <a class="btn btn-gold" href="https://wa.me/5492494606000" target="_blank">Pedir ahora</a>
+  </div>
+  <button class="hamburger" id="hamburgerBtn">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
+  <a href="#menu" onclick="closeMobile()">Menú</a>
+  <a href="#delivery" onclick="closeMobile()">Delivery</a>
+  <a href="#contacto" onclick="closeMobile()">Contacto</a>
+  <a class="btn btn-gold" href="https://wa.me/5492494606000" target="_blank" style="width:fit-content">Pedir por WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-photo"
+    src="img/especial.jpg"
+    alt="Smash burger The Burger House Tandil" />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Tandil, Buenos Aires</p>
+    <h1 class="hero-title">THE<br><span class="accent">REAL</span><br>SMASH</h1>
+    <p class="hero-subtitle">
+      Las mejores smash burgers de Tandil. Carne de primera aplastada a fuego vivo,
+      con esa caramelización perfecta que no vas a encontrar en ningún otro lado.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#menu">Ver el menú</a>
+      <a class="btn btn-outline" href="https://wa.me/5492494606000" target="_blank">Pedir delivery</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">Carne fresca</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">+5K</div>
+    <div class="stat-label">Burgers vendidas</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">23:30</div>
+    <div class="stat-label">Delivery hasta</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">#1</div>
+    <div class="stat-label">Smash Tandil</div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="nosotros">
+  <div class="about">
+    <div class="about-visual fade-up" style="position:relative;">
+      <div class="about-photo-wrap">
+        <img class="about-photo"
+          src="img/captura1.jpg"
+          alt="Burger House - carne smash en plancha" />
+        <div class="about-photo-overlay"></div>
+      </div>
+      <div class="about-badge">
+        <span class="big">100%</span>
+        <span class="small">Carne artesanal</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-tag">Nuestra historia</p>
+      <h2 class="section-title fade-up">NACIMOS<br>PARA<br>SMASHEAR</h2>
+      <p class="section-subtitle fade-up">
+        En The Burger House creemos que una buena burger no necesita artificios.
+        Solo carne de calidad, calor brutal y las ganas de hacerlo bien.
+        Sarmiento 565, en el corazón de Tandil.
+      </p>
+      <div class="about-features">
+        <div class="feature-item fade-up stagger-1">
+          <span class="feature-icon">🥩</span>
+          <div class="feature-text">
+            <h4>Carne 100% fresca</h4>
+            <p>Sin congelados. La carne llega fresca y se aplasta al momento en la plancha.</p>
+          </div>
+        </div>
+        <div class="feature-item fade-up stagger-2">
+          <span class="feature-icon">🔥</span>
+          <div class="feature-text">
+            <h4>Técnica smash</h4>
+            <p>Aplastamos la carne a fuego máximo para conseguir el crust perfecto en cada mordida.</p>
+          </div>
+        </div>
+        <div class="feature-item fade-up stagger-3">
+          <span class="feature-icon">🧀</span>
+          <div class="feature-text">
+            <h4>x4 Cheddar siempre</h4>
+            <p>Quesos fundidos a la perfección, panes brioche tostados y salsas caseras propias.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <div>
+      <p class="section-tag">Lo que hacemos</p>
+      <h2 class="section-title">NUESTRO<br>MENÚ</h2>
+    </div>
+    <a class="btn btn-outline" href="https://wa.me/5492494606000" target="_blank">Pedir por WhatsApp</a>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterMenu('burgers', this)">Hamburguesas</button>
+    <button class="tab" onclick="filterMenu('sides', this)">Acompañamientos</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+  <div class="promo-content">
+    <p class="promo-tag">Oferta especial</p>
+    <h2 class="promo-title">DELIVERY<br>TODA LA<br>NOCHE</h2>
+    <p class="promo-subtitle">
+      Llevamos tus smash burgers a domicilio hasta las 23:30hs.
+      Sin excusas para quedarte con hambre.
+    </p>
+    <a class="btn btn-gold" href="https://wa.me/5492494606000" target="_blank">Pedir ahora →</a>
+  </div>
+  <img class="promo-photo"
+    src="img/captura3.jpg"
+    alt="Burger House delivery" />
+</div>
+
+<!-- DELIVERY -->
+<section id="delivery" class="delivery-section" style="padding:0;">
+  <div class="delivery-content">
+    <p class="section-tag">Delivery</p>
+    <h2 class="section-title fade-up">LO<br>LLEVAMOS<br>A TU PUERTA</h2>
+    <div class="delivery-features">
+      <div class="delivery-feat fade-up stagger-1">
+        <div class="delivery-feat-icon">🚴</div>
+        <div class="delivery-feat-text">
+          <h4>Delivery a toda la ciudad</h4>
+          <p>Llegamos a cualquier barrio de Tandil.</p>
+        </div>
+      </div>
+      <div class="delivery-feat fade-up stagger-2">
+        <div class="delivery-feat-icon">🕙</div>
+        <div class="delivery-feat-text">
+          <h4>Hasta las 23:30hs</h4>
+          <p>Tarde no existe para el antojo de una smash.</p>
+        </div>
+      </div>
+      <div class="delivery-feat fade-up stagger-3">
+        <div class="delivery-feat-icon">💬</div>
+        <div class="delivery-feat-text">
+          <h4>Pedido por WhatsApp</h4>
+          <p>Rápido, fácil y sin aplicaciones raras.</p>
+        </div>
+      </div>
+      <div class="delivery-feat fade-up stagger-4">
+        <div class="delivery-feat-icon">🔥</div>
+        <div class="delivery-feat-text">
+          <h4>Siempre caliente</h4>
+          <p>Packaging pensado para que llegue en punto.</p>
+        </div>
+      </div>
+    </div>
+    <a class="btn btn-gold" href="https://wa.me/5492494606000" target="_blank" style="width:fit-content;">Hacer pedido</a>
+  </div>
+  <div class="delivery-map" id="contacto">
+    <img class="delivery-map-bg"
+      src="img/captura2.jpg"
+      alt="The Burger House Tandil local" />
+    <div class="delivery-map-inner">
+      <div class="map-pin">📍</div>
+      <div class="map-address">SARMIENTO<br>565</div>
+      <div class="map-city">Tandil, Buenos Aires</div>
+      <div class="map-hours">
+        <div class="hour-row"><span class="day">Lunes</span><span class="closed">Cerrado</span></div>
+        <div class="hour-row"><span class="day">Mar — Jue</span><span class="time">20:00 — 23:30</span></div>
+        <div class="hour-row"><span class="day">Viernes</span><span class="time">20:00 — 00:30</span></div>
+        <div class="hour-row"><span class="day">Sábado</span><span class="time">20:00 — 00:30</span></div>
+        <div class="hour-row"><span class="day">Domingo</span><span class="time">20:00 — 23:30</span></div>
+      </div>
+      <a class="btn btn-gold" href="tel:+5492494606000">+54 9 249 460-6000</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="buzz-section">
+  <div class="buzz-header">
+    <p class="section-tag">Lo que dicen</p>
+    <h2 class="section-title">LA GENTE<br>HABLA</h2>
+  </div>
+  <div class="buzz-grid" id="buzzGrid"></div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="insta-section">
+  <div class="insta-header">
+    <p class="section-tag">Seguinos</p>
+    <h2 class="section-title">@THEBURGERHOUSE.TANDIL</h2>
+  </div>
+  <div class="insta-grid" id="instaGrid"></div>
+  <a class="btn btn-outline" href="https://www.instagram.com/theburgerhouse.tandil/" target="_blank" style="font-size:0.82rem;padding:0.85rem 2rem;">Ver Instagram →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#"><span>THE </span>BURGER<span> HOUSE</span></a>
+      <p class="footer-tagline">The real smash burger. Sarmiento 565, Tandil.<br>Delivery hasta las 23:30hs todos los días.</p>
+      <div class="social-links">
+        <a class="social-link" href="https://www.instagram.com/theburgerhouse.tandil/" target="_blank">📸</a>
+        <a class="social-link" href="https://www.facebook.com/p/The-Burger-House-Tandil-100034850630299/" target="_blank">👍</a>
+        <a class="social-link" href="https://www.tiktok.com/@theburgerhouse.tandil" target="_blank">🎵</a>
+        <a class="social-link" href="https://wa.me/5492494606000" target="_blank">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Menú</h5>
+      <ul>
+        <li><a href="#menu">Hamburguesas</a></li>
+        <li><a href="#menu">Acompañamientos</a></li>
+        <li><a href="https://www.pedidosya.com.ar/restaurantes/tandil/the-burger-house-tandil-08fdfbff-e7af-4ed3-89d1-d27186522e84-menu" target="_blank">PedidosYa</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Nosotros</h5>
+      <ul>
+        <li><a href="#nosotros">Nuestra historia</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <ul>
+        <li><a href="tel:+5492494606000">+54 9 249 460-6000</a></li>
+        <li><a href="#">Sarmiento 565, Tandil</a></li>
+        <li><a href="https://wa.me/5492494606000" target="_blank">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 The Burger House Tandil. Todos los derechos reservados.</p>
+    <div class="footer-legal">
+      <a href="#">Privacidad</a>
+      <a href="#">Términos</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── MENU DATA REAL (de PedidosYa) ──
+  const menuItems = {
+    burgers: [
+      {
+        name: 'Meat & Cheese',
+        desc: 'Doble burger smasheada + x4 cheddar + salsa mil-house',
+        price: '25.500', best: true,
+        img: 'img/captura1.jpg'
+      },
+      {
+        name: 'Sweet Bacon',
+        desc: 'Doble burger smasheada + x4 cheddar + x3 bacon + cebolla caramelizada + salsa house',
+        price: '28.300', best: true,
+        img: 'img/captura1.jpg'
+      },
+      {
+        name: 'Baby Oklahoma',
+        desc: 'Doble burger smasheada con cebolla + x4 cheddar',
+        price: '25.500', best: true,
+        img: 'img/captura1.jpg'
+      },
+      {
+        name: 'Smoked Bacon',
+        desc: 'Doble burger smasheada ahumada + x4 cheddar + x4 bacon + salsa barbacoa antigua',
+        price: '28.300', best: true,
+        img: 'img/captura1.jpg'
+      },
+      {
+        name: 'Big House',
+        desc: 'Doble burger smasheada + x4 cheddar + cebolla + lechuga + pepinillos + salsa big house',
+        price: '25.500', best: true,
+        img: 'img/captura1.jpg'
+      },
+      {
+        name: 'Kid Burger',
+        desc: 'Simple burger smasheada + x2 cheddar',
+        price: '22.000', best: false,
+        img: 'img/captura1.jpg'
+      },
+      {
+        name: 'Monster House + Papas Crunch',
+        desc: 'Cuádruple burger smasheada + x8 cheddar + salsa monster + papas crunch',
+        price: '38.000', best: false,
+        img: 'img/captura1.jpg'
+      },
+      {
+        name: 'Croissant + Papas Crunch',
+        desc: 'Croissant + x3 medallones de carne + x6 cheddar + x4 bacon + papas crunch',
+        price: '38.100', best: false,
+        img: 'img/captura1.jpg'
+      },
+      {
+        name: 'Fried Onion',
+        desc: 'Doble medallón blend de carne + x4 queso cheddar + x3 bacon + cebolla frita + ali oli',
+        price: '28.300', best: true,
+        img: 'img/captura1.jpg'
+      },
+      {
+        name: 'Mush Burger',
+        desc: 'Doble burger smasheada + x4 queso cheddar + x3 bacon + lactonesa de cebolla + champignon salteado',
+        price: '28.300', best: false,
+        img: 'img/captura1.jpg'
+      },
+    ],
+    sides: [
+      {
+        name: 'Papas Crunch',
+        desc: 'Papas fritas en cuña super crocantes',
+        price: '4.900', best: true,
+        img: 'img/captura1.jpg'
+      },
+      {
+        name: 'Papas Industriales',
+        desc: 'Papas fritas industriales tipo crinkle',
+        price: '4.900', best: false,
+        img: 'img/captura1.jpg'
+      },
+      {
+        name: 'Papas Confitadas',
+        desc: 'Papas fritas bastón triple cocción con sazón',
+        price: '4.900', best: false,
+        img: 'img/captura1.jpg'
+      },
+      {
+        name: 'Chicken Bites',
+        desc: 'Pollo nugget style artesanal, apanado en cereal y panko',
+        price: '15.500', best: false,
+        img: 'img/captura1.jpg'
+      },
+    ],
+  };
+
+  let currentCat = 'burgers';
+
+  function filterMenu(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    renderMenu(cat);
+  }
+
+  function renderMenu(cat) {
+    const grid = document.getElementById('menuGrid');
+    grid.innerHTML = menuItems[cat].map(item => `
+      <div class="menu-card">
+        <div class="menu-card-img">
+          ${item.best ? '<span class="card-badge badge-best">⭐ Más vendido</span>' : ''}
+          <img src="${item.img}" alt="${item.name}" loading="lazy" />
+        </div>
+        <div class="menu-card-body">
+          <div class="card-name">${item.name}</div>
+          <p class="card-desc">${item.desc}</p>
+          <div class="card-footer">
+            <div class="card-price"><span>ARS $</span>${item.price}</div>
+            <button class="card-add" onclick="orderItem('${item.name}')" title="Pedir">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function orderItem(name) {
+    const msg = encodeURIComponent(`Hola! Quiero pedir:\n- ${name}\n\n¿Me pueden confirmar disponibilidad?`);
+    window.open(`https://wa.me/5492494606000?text=${msg}`, '_blank');
+  }
+
+  renderMenu('burgers');
+
+  // ── REVIEWS ──
+  const reviews = [
+    { stars: '★★★★★', quote: '"La mejor smash burger que comí en Tandil. El crust de la carne es una locura. La Meat & Cheese es de otro nivel."', name: 'Matías G.', platform: 'Google', avatar: 'https://i.pravatar.cc/36?img=11' },
+    { stars: '★★★★★', quote: '"El delivery llegó rapidísimo y caliente. Las Papas Crunch son adictivas. Ya pedí tres veces esta semana."', name: 'Valentina R.', platform: 'Instagram', avatar: 'https://i.pravatar.cc/36?img=47' },
+    { stars: '★★★★★', quote: '"El Monster House es un nivel completamente diferente. No hay otra burger en Tandil que se acerque."', name: 'Lucas P.', platform: 'Facebook', avatar: 'https://i.pravatar.cc/36?img=15' },
+    { stars: '★★★★☆', quote: '"Rápidos, amables y la calidad es consistente. La salsa big house te mata. Súper recomendable."', name: 'Sofía M.', platform: 'Google', avatar: 'https://i.pravatar.cc/36?img=45' },
+    { stars: '★★★★★', quote: '"Pedimos para una previa y todos quedaron encantados. El Smoked Bacon es espectacular, llega perfecto."', name: 'Juan C.', platform: 'WhatsApp', avatar: 'https://i.pravatar.cc/36?img=12' },
+    { stars: '★★★★★', quote: '"La Fried Onion con ali oli es lo mejor que probé. Llegó en 25 minutos y estaba caliente como recién hecha."', name: 'Camila F.', platform: 'Instagram', avatar: 'https://i.pravatar.cc/36?img=44' },
+  ];
+
+  document.getElementById('buzzGrid').innerHTML = reviews.map(r => `
+    <div class="buzz-card">
+      <div class="buzz-stars">${r.stars}</div>
+      <p class="buzz-quote">${r.quote}</p>
+      <div class="buzz-author">
+        <div class="buzz-avatar"><img src="${r.avatar}" alt="${r.name}" /></div>
+        <div>
+          <div class="buzz-name">${r.name}</div>
+          <div class="buzz-platform">${r.platform}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // ── INSTAGRAM GRID (fotos reales del Instagram @theburgerhouse.tandil) ──
+  const instaPhotos = [
+    'img/captura1.jpg',
+    'img/captura2.jpg',
+    'img/captura3.jpg',
+    'img/captura4.jpg',
+    'img/captura5.jpg',
+    'img/captura6.jpg',
+  ];
+
+  document.getElementById('instaGrid').innerHTML = instaPhotos.map((src, i) => `
+    <a class="insta-item" href="https://www.instagram.com/theburgerhouse.tandil/" target="_blank">
+      <img src="${src}" alt="The Burger House Tandil" loading="lazy" />
+      <div class="insta-overlay">📸</div>
+    </a>
+  `).join('');
+
+  // ── MARQUEE ──
+  const texts = ['THE REAL SMASH BURGER', 'SARMIENTO 565 TANDIL', 'DELIVERY HASTA LAS 23:30', '100% CARNE FRESCA', 'MEAT & CHEESE', 'SWEET BACON', 'BIG HOUSE', 'MONSTER HOUSE'];
+  const track = document.getElementById('marqueeTrack');
+  track.innerHTML = [...texts, ...texts].map(t =>
+    `<div class="marquee-item">${t}<div class="marquee-dot"></div></div>`
+  ).join('');
+
+  // ── MOBILE NAV ──
+  document.getElementById('hamburgerBtn').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── NAV SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background =
+      window.scrollY > 50 ? 'rgba(8,8,8,0.98)' : 'rgba(8,8,8,0.92)';
+  });
+</script>
+</body>
+</html>
